@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University ERP — Complete Technical Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #f7f5f0;
+    --cream: #edeae3;
+    --accent: #c84b2f;
+    --accent2: #1a5c8a;
+    --accent3: #2d7a4f;
+    --gold: #b8860b;
+    --muted: #6b6560;
+    --border: #d4d0c8;
+    --tag-bg: #e8e4dc;
+    --card-bg: #ffffff;
+    --node-bg: #f0ede6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 60px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -300px; left: -150px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,75,47,0.18);
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .cover-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--accent); }
+
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 820px;
+  }
+
+  .cover-title span { color: var(--accent); }
+
+  .cover-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: rgba(247,245,240,0.6);
+    margin-top: 24px;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+
+  .cover-chips {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 40px;
+  }
+  .cover-chip {
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: rgba(247,245,240,0.7);
+    letter-spacing: 0.05em;
+  }
+
+  .cover-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    color: rgba(247,245,240,0.35);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── TOC ── */
+  .toc-section {
+    background: var(--cream);
+    padding: 72px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .toc-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toc-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    min-width: 24px;
+  }
+  .toc-item strong { font-weight: 500; }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 80px 72px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:nth-child(even) { background: var(--card-bg); }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--cream);
+    line-height: 1;
+    min-width: 72px;
+    user-select: none;
+  }
+  .section-title-block {}
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 8px;
+    max-width: 560px;
+    line-height: 1.65;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    font-size: 14px;
+    line-height: 1.7;
+    position: relative;
+    overflow: hidden;
+  }
+  .callout::before {
+    content: attr(data-icon);
+    position: absolute;
+    right: 24px; top: 20px;
+    font-size: 32px;
+    opacity: 0.15;
+  }
+  .callout strong { color: var(--accent); font-weight: 500; }
+  .callout.green { background: #0a1f14; }
+  .callout.green strong { color: #4ade80; }
+  .callout.blue { background: #071828; }
+  .callout.blue strong { color: #60a5fa; }
+  .callout.amber { background: #1a1400; }
+  .callout.amber strong { color: #fbbf24; }
+
+  /* ── CARDS GRID ── */
+  .cards { display: grid; gap: 16px; }
+  .cards-2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .icon-red { background: #fde8e4; }
+  .icon-blue { background: #dbeafe; }
+  .icon-green { background: #dcfce7; }
+  .icon-amber { background: #fef3c7; }
+  .icon-purple { background: #ede9fe; }
+  .icon-teal { background: #ccfbf1; }
+  .icon-gray { background: var(--cream); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+  .card-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .card-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .card-badge.accent { background: var(--accent); }
+  .card-badge.blue { background: var(--accent2); }
+  .card-badge.green { background: var(--accent3); }
+  .card-badge.amber { background: var(--gold); }
+
+  /* ── ROLES TABLE ── */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .role-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--card-bg);
+  }
+  .role-header {
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .role-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .role-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .role-scope {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .role-perms {
+    padding: 14px 20px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .perm {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    background: var(--tag-bg);
+    border-radius: 6px;
+    padding: 4px 8px;
+    color: var(--ink);
+  }
+
+  /* ── DATABASE COMPARISON ── */
+  .db-comparison {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card-bg);
+  }
+  .db-row {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr 100px 100px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .db-row:last-child { border-bottom: none; }
+  .db-row.header {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .db-cell {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .db-cell:last-child { border-right: none; }
+  .db-row.header .db-cell { border-color: rgba(255,255,255,0.1); }
+  .db-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .db-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .verdict {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .verdict.best { background: #dcfce7; color: #166534; }
+  .verdict.good { background: #fef3c7; color: #92400e; }
+  .verdict.avoid { background: #fee2e2; color: #991b1b; }
+  .verdict.enterprise { background: #ede9fe; color: #5b21b6; }
+
+  /* ── HOSTING DIAGRAM ── */
+  .hosting-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card-bg);
+  }
+  .hosting-lane {
+    flex: 1;
+    padding: 28px 22px;
+    border-right: 1px solid var(--border);
+  }
+  .hosting-lane:last-child { border-right: none; }
+  .hosting-lane-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+  .hosting-lane-title.red { border-color: var(--accent); color: var(--accent); }
+  .hosting-lane-title.blue { border-color: var(--accent2); color: var(--accent2); }
+  .hosting-lane-title.green { border-color: var(--accent3); color: var(--accent3); }
+  .hosting-item {
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .hosting-item:last-child { border-bottom: none; }
+  .hosting-item strong { font-weight: 500; font-size: 13px; }
+  .hosting-item span { font-size: 11px; color: var(--muted); }
+
+  /* ── STEP GUIDE ── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 0;
+    position: relative;
+  }
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+  .step-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .step-dot.accent { background: var(--accent); }
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 4px;
+    min-height: 40px;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-content {
+    padding: 0 0 40px 16px;
+  }
+  .step-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .step-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 640px;
+  }
+  .step-items {
+    margin-top: 12px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .step-tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .comp-table th {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    font-weight: 400;
+  }
+  .comp-table th:last-child { border-right: none; }
+  .comp-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .comp-table td:last-child { border-right: none; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:nth-child(even) td { background: var(--node-bg); }
+  .comp-table .highlight-row td { background: #fff8f6; }
+  .highlight-row td:first-child { border-left: 3px solid var(--accent); }
+
+  /* ── MULTITENANT DIAGRAM ── */
+  .tenant-diagram {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 36px;
+    color: var(--paper);
+  }
+  .tenant-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(247,245,240,0.4);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .tenant-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .tenant-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 13px;
+    flex: 1;
+    text-align: center;
+  }
+  .tenant-box.accent-box { border-color: rgba(200,75,47,0.5); background: rgba(200,75,47,0.1); }
+  .tenant-box strong { display: block; font-size: 11px; font-family: 'DM Mono', monospace; color: rgba(247,245,240,0.5); margin-bottom: 3px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .tenant-arrow { color: rgba(247,245,240,0.3); font-size: 20px; }
+
+  /* ── ARCHITECTURE SVG ── */
+  .arch-svg-wrap {
+    background: var(--node-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    overflow-x: auto;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    background: var(--ink);
+    color: rgba(247,245,240,0.4);
+    padding: 40px 72px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .doc-footer strong { color: rgba(247,245,240,0.7); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 32px 0;
+  }
+  .divider.heavy { height: 2px; background: var(--ink); }
+
+  /* ── HIGHLIGHT TEXT ── */
+  .hl { color: var(--accent); font-weight: 500; }
+  .hl-blue { color: var(--accent2); font-weight: 500; }
+  .hl-green { color: var(--accent3); font-weight: 500; }
+
+  /* ── INLINE CODE ── */
+  code {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: var(--tag-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  /* ── NOTE ── */
+  .note {
+    border-left: 3px solid var(--border);
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 20px 0;
+    font-style: italic;
+  }
+  .note.warn { border-color: var(--accent); color: var(--ink); background: #fff8f6; font-style: normal; }
+  .note.info { border-color: var(--accent2); color: var(--ink); background: #f0f7ff; font-style: normal; }
+  .note.good { border-color: var(--accent3); color: var(--ink); background: #f0fff6; font-style: normal; }
+
+  /* ── PRINT / EXPORT ── */
+  @media print {
+    .cover { min-height: auto; padding: 40px; }
+    .section { padding: 40px; }
+    .toc-section { padding: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════ COVER ════════════════════════════════════════ -->
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">Technical Blueprint · Multi-Tenant SaaS ERP</div>
+    <h1 class="cover-title">University<br><span>ERP System</span><br>Architecture Guide</h1>
+    <p class="cover-sub">A complete technical blueprint — from database selection and role design to live hosting, deployment, and ongoing maintenance — for selling to multiple universities at scale.</p>
+    <div class="cover-chips">
+      <span class="cover-chip">React + TypeScript</span>
+      <span class="cover-chip">Node.js</span>
+      <span class="cover-chip">PostgreSQL</span>
+      <span class="cover-chip">Multi-Tenant</span>
+      <span class="cover-chip">Microservices</span>
+      <span class="cover-chip">Kubernetes</span>
+      <span class="cover-chip">AWS</span>
+      <span class="cover-chip">Razorpay</span>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <span><strong>Audience:</strong> Founders, Lead Engineers, CTOs</span>
+    <span>University ERP &nbsp;·&nbsp; Complete Technical Reference &nbsp;·&nbsp; 2025</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ TOC ════════════════════════════════════════ -->
+<div class="toc-section">
+  <div class="toc-label">Table of Contents</div>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-num">01</span><strong>Why Node.js Over Java/Python</strong></div>
+    <div class="toc-item"><span class="toc-num">02</span><strong>Full Tech Stack</strong></div>
+    <div class="toc-item"><span class="toc-num">03</span><strong>Multi-Tenant Architecture</strong></div>
+    <div class="toc-item"><span class="toc-num">04</span><strong>Database Deep Dive</strong></div>
+    <div class="toc-item"><span class="toc-num">05</span><strong>Roles & Permissions</strong></div>
+    <div class="toc-item"><span class="toc-num">06</span><strong>Frontend Hosting</strong></div>
+    <div class="toc-item"><span class="toc-num">07</span><strong>Backend Hosting</strong></div>
+    <div class="toc-item"><span class="toc-num">08</span><strong>Database Hosting</strong></div>
+    <div class="toc-item"><span class="toc-num">09</span><strong>Step-by-Step Build Guide</strong></div>
+    <div class="toc-item"><span class="toc-num">10</span><strong>Go-Live & Maintenance</strong></div>
+    <div class="toc-item"><span class="toc-num">11</span><strong>Cost Estimation</strong></div>
+    <div class="toc-item"><span class="toc-num">12</span><strong>Industry Reference</strong></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S01 — WHY NODE ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <span class="section-tag">Backend Decision</span>
+      <h2 class="section-title">Why Node.js — Not Java or Python</h2>
+      <p class="section-desc">The companies you saw (SAP, Oracle, Workday) were founded in the 1980s–2000s when Java was the only enterprise option. You are starting in 2025 — that changes everything.</p>
+    </div>
+  </div>
+
+  <div class="callout" data-icon="⚡">
+    <strong>The core argument:</strong> You are building a product to sell to many universities — which means your biggest bottleneck is <strong>speed to market, hiring developers, and cost.</strong> Node.js wins on all three for a startup-phase product. Java and Python win on stability for a 20-year-old company with a 500-person engineering team. You are not that company yet.
+  </div>
+
+  <div class="cards cards-3" style="margin-top: 28px;">
+    <div class="card">
+      <div class="card-icon icon-red">🚀</div>
+      <div class="card-title">Speed to market</div>
+      <div class="card-text">Node.js with TypeScript + Express or Fastify lets a small team ship REST APIs extremely fast. Java Spring Boot requires far more boilerplate code. For a 3–8 person team, Node ships 2× faster in the early phases.</div>
+      <span class="card-badge accent">Critical for startups</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-blue">👨‍💻</div>
+      <div class="card-title">Talent availability</div>
+      <div class="card-text">In India, the JavaScript/Node.js developer pool is massive — much larger than Java enterprise or Scala developers. Lower salaries, easier to find, faster to onboard. Python has strong talent too but Django is slower for APIs.</div>
+      <span class="card-badge blue">Hiring advantage</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-amber">💸</div>
+      <div class="card-title">Cost efficiency</div>
+      <div class="card-text">Node.js is highly memory-efficient and handles many concurrent connections without heavy threading overhead. For an ERP with thousands of simultaneous users (exam day, fee deadline), this matters at scale.</div>
+      <span class="card-badge amber">Lower infra cost</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-green">🔗</div>
+      <div class="card-title">Full-stack JavaScript</div>
+      <div class="card-text">Your frontend is React (JavaScript). Your backend is Node (JavaScript). Your team uses one language everywhere. Shared types via TypeScript mean fewer bugs across the API boundary. Java breaks this flow entirely.</div>
+      <span class="card-badge green">One language stack</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-purple">📦</div>
+      <div class="card-title">Ecosystem (npm)</div>
+      <div class="card-text">npm has over 2 million packages. Payment SDKs (Razorpay, Stripe), PDF generation, email (Nodemailer), Excel exports, file upload (Multer) — all have excellent Node.js libraries that are actively maintained.</div>
+      <span class="card-badge">npm ecosystem</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-teal">📈</div>
+      <div class="card-title">When to switch</div>
+      <div class="card-text">Once you have 10+ universities and need heavy analytics, consider adding a <strong>Python FastAPI microservice</strong> only for data processing (attendance analytics, report generation). The rest stays Node.js.</div>
+      <span class="card-badge blue">Future-proof hybrid</span>
+    </div>
+  </div>
+
+  <div class="note warn" style="margin-top: 28px;">
+    <strong>Common objection:</strong> "But SAP uses Java!" — SAP was founded in 1972 and has 20,000+ engineers. They can afford the overhead. For a 5-person team selling to 10 colleges, Java Spring Boot will slow you down by 6+ months with no benefit. Start with Node.js. Migrate specific services to Java/Python only when you have a clear performance problem.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S02 — TECH STACK ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <span class="section-tag">Tech Stack</span>
+      <h2 class="section-title">The Complete Recommended Stack</h2>
+      <p class="section-desc">Every technology choice, what it does, and why it was selected over alternatives.</p>
+    </div>
+  </div>
+
+  <table class="comp-table" style="margin-bottom: 28px;">
+    <thead>
+      <tr>
+        <th>Layer</th>
+        <th>Technology</th>
+        <th>Purpose</th>
+        <th>Alternative Considered</th>
+        <th>Why We Chose This</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td><strong>Web Frontend</strong></td>
+        <td><code>React + TypeScript</code></td>
+        <td>Student portal, admin dashboards, all web UIs</td>
+        <td>Angular, Vue</td>
+        <td>Largest ecosystem, best for complex dashboards, strong TypeScript support</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile App</strong></td>
+        <td><code>React Native</code></td>
+        <td>Student / teacher mobile apps (Android + iOS)</td>
+        <td>Flutter, Native</td>
+        <td>Shared JS knowledge with web team, 70% code reuse, faster delivery</td>
+      </tr>
+      <tr>
+        <td><strong>UI Component Library</strong></td>
+        <td><code>shadcn/ui + Tailwind</code></td>
+        <td>Consistent, accessible UI components</td>
+        <td>MUI, Ant Design</td>
+        <td>Copy-paste components, full ownership, no heavy library lock-in</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Backend (Primary)</strong></td>
+        <td><code>Node.js + TypeScript + Fastify</code></td>
+        <td>All microservices: student, finance, HR, academic</td>
+        <td>Java Spring, Django</td>
+        <td>Fast, lightweight, same language as frontend, huge npm ecosystem</td>
+      </tr>
+      <tr>
+        <td><strong>Backend (Analytics)</strong></td>
+        <td><code>Python + FastAPI</code></td>
+        <td>Reports, attendance analytics, data exports</td>
+        <td>Node.js scripts</td>
+        <td>Python's pandas/numpy are best in class for data processing</td>
+      </tr>
+      <tr>
+        <td><strong>API Gateway</strong></td>
+        <td><code>Kong</code> or <code>AWS API GW</code></td>
+        <td>Route, authenticate, rate-limit all API calls</td>
+        <td>Nginx, Traefik</td>
+        <td>Kong has built-in JWT, rate limiting, tenant routing plugins</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Primary Database</strong></td>
+        <td><code>PostgreSQL 16</code></td>
+        <td>All relational data — students, fees, grades, HR</td>
+        <td>MySQL, MongoDB, Oracle</td>
+        <td>ACID, schema-per-tenant, row-level security, free, battle-tested</td>
+      </tr>
+      <tr>
+        <td><strong>Cache / Sessions</strong></td>
+        <td><code>Redis</code></td>
+        <td>Login sessions, OTPs, attendance caching, queues</td>
+        <td>Memcached</td>
+        <td>Supports data structures, pub/sub, persistence, widely supported</td>
+      </tr>
+      <tr>
+        <td><strong>Search</strong></td>
+        <td><code>Elasticsearch</code></td>
+        <td>Student search, document search, audit logs</td>
+        <td>PostgreSQL FTS, Typesense</td>
+        <td>Scales to millions of records, real-time indexing, fuzzy matching</td>
+      </tr>
+      <tr>
+        <td><strong>File Storage</strong></td>
+        <td><code>AWS S3</code> / <code>MinIO</code></td>
+        <td>Certificates, ID cards, marksheets, admit cards</td>
+        <td>Local disk storage</td>
+        <td>Infinitely scalable, CDN-ready, pay-per-use, S3-compatible API</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Message Queue</strong></td>
+        <td><code>RabbitMQ</code></td>
+        <td>Async events between services (fee paid → email)</td>
+        <td>Kafka, AWS SQS</td>
+        <td>Simpler than Kafka for this scale, lower ops overhead, easy UI</td>
+      </tr>
+      <tr>
+        <td><strong>Payments (India)</strong></td>
+        <td><code>Razorpay</code></td>
+        <td>UPI, NEFT, cards, EMI, fee receipts</td>
+        <td>PayU, CCAvenue</td>
+        <td>Best API quality in India, webhook support, UPI autopay for EMIs</td>
+      </tr>
+      <tr>
+        <td><strong>Payments (International)</strong></td>
+        <td><code>Stripe</code></td>
+        <td>International students, foreign currency fees</td>
+        <td>PayPal</td>
+        <td>Best developer experience, global coverage, strong SLA</td>
+      </tr>
+      <tr>
+        <td><strong>Containerization</strong></td>
+        <td><code>Docker</code></td>
+        <td>Package each service into a reproducible container</td>
+        <td>Podman</td>
+        <td>Industry standard, universal support, easiest CI/CD integration</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Orchestration</strong></td>
+        <td><code>Kubernetes (EKS)</code></td>
+        <td>Manage, scale, restart containers automatically</td>
+        <td>Docker Compose, ECS</td>
+        <td>Auto-scaling on exam day, zero-downtime deploys, self-healing</td>
+      </tr>
+      <tr>
+        <td><strong>Cloud</strong></td>
+        <td><code>AWS</code></td>
+        <td>All infrastructure hosting</td>
+        <td>Azure, GCP</td>
+        <td>Largest service set, best India region support (ap-south-1 Mumbai)</td>
+      </tr>
+      <tr>
+        <td><strong>CI/CD</strong></td>
+        <td><code>GitHub Actions</code></td>
+        <td>Auto-test and deploy on every code push</td>
+        <td>Jenkins, GitLab CI</td>
+        <td>Free for public repos, tightly integrated with GitHub, simple YAML</td>
+      </tr>
+      <tr>
+        <td><strong>Monitoring</strong></td>
+        <td><code>Grafana + Prometheus</code></td>
+        <td>Real-time dashboards, alerts, performance metrics</td>
+        <td>Datadog (expensive)</td>
+        <td>Open source, self-hosted, excellent Kubernetes integration</td>
+      </tr>
+      <tr>
+        <td><strong>Error Tracking</strong></td>
+        <td><code>Sentry</code></td>
+        <td>Catch and alert on production errors instantly</td>
+        <td>Rollbar, Bugsnag</td>
+        <td>Best UI, source map support, generous free tier, React/Node SDKs</td>
+      </tr>
+      <tr>
+        <td><strong>Authentication</strong></td>
+        <td><code>JWT + OAuth 2.0</code> via <code>Keycloak</code></td>
+        <td>Login, SSO, role-based access for all user types</td>
+        <td>Auth0 (expensive), custom JWT</td>
+        <td>Keycloak is open source, self-hostable, handles SSO for all roles</td>
+      </tr>
+      <tr>
+        <td><strong>Email</strong></td>
+        <td><code>AWS SES</code></td>
+        <td>Fee receipts, timetables, result notifications</td>
+        <td>SendGrid, Mailgun</td>
+        <td>Cheapest at scale (₹0.07 per 1000 emails), excellent deliverability</td>
+      </tr>
+      <tr>
+        <td><strong>SMS / WhatsApp</strong></td>
+        <td><code>Twilio</code> or <code>Msg91</code></td>
+        <td>OTP, exam alerts, fee reminders</td>
+        <td>AWS SNS</td>
+        <td>Msg91 is cheaper for India, Twilio for international, both have WhatsApp Business API</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════ S03 — MULTI-TENANT ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <span class="section-tag">SaaS Architecture</span>
+      <h2 class="section-title">Multi-Tenancy — Serving Many Universities</h2>
+      <p class="section-desc">Since you are selling to multiple universities, every piece of data must be perfectly isolated. One university can never see another's data. Here is exactly how to build this.</p>
+    </div>
+  </div>
+
+  <div class="tenant-diagram">
+    <div class="tenant-label">Tenant routing flow</div>
+    <div class="tenant-row">
+      <div class="tenant-box accent-box"><strong>URL / Subdomain</strong>mit.yourerp.com</div>
+      <div class="tenant-arrow">→</div>
+      <div class="tenant-box accent-box"><strong>URL / Subdomain</strong>iit.yourerp.com</div>
+      <div class="tenant-arrow">→</div>
+      <div class="tenant-box accent-box"><strong>URL / Subdomain</strong>vit.yourerp.com</div>
+    </div>
+    <div class="tenant-row" style="margin-top: 4px;">
+      <div class="tenant-box" style="flex:0 0 100%; text-align:center;"><strong>API Gateway</strong>Reads subdomain → extracts tenant ID → injects into request header</div>
+    </div>
+    <div class="tenant-row">
+      <div class="tenant-box"><strong>Service layer</strong>Same Node.js pods, shared infrastructure</div>
+      <div class="tenant-arrow">→</div>
+      <div class="tenant-box"><strong>PostgreSQL</strong>Schema selection based on tenant_id</div>
+    </div>
+    <div class="tenant-row">
+      <div class="tenant-box"><strong>Schema: tenant_mit</strong>students, fees, courses…</div>
+      <div class="tenant-arrow">|</div>
+      <div class="tenant-box"><strong>Schema: tenant_iit</strong>students, fees, courses…</div>
+      <div class="tenant-arrow">|</div>
+      <div class="tenant-box"><strong>Schema: tenant_vit</strong>students, fees, courses…</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="cards cards-3">
+    <div class="card">
+      <div class="card-icon icon-green">🏗️</div>
+      <div class="card-title">Schema-per-tenant (Recommended)</div>
+      <div class="card-text">Each university gets its own PostgreSQL schema. All tables exist within that schema. Complete data isolation, easy per-university backup, simple compliance (GDPR, DPDP Act). This is what Odoo and Zoho use.</div>
+      <span class="card-badge green">Our approach</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-amber">📊</div>
+      <div class="card-title">Database-per-tenant</div>
+      <div class="card-text">Each university gets a completely separate PostgreSQL database. Maximum isolation but very expensive at scale — you pay for a separate database instance per university. Only viable for premium enterprise clients.</div>
+      <span class="card-badge amber">Enterprise tier only</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-red">⚠️</div>
+      <div class="card-title">Shared table (NOT recommended)</div>
+      <div class="card-text">All universities share the same tables with a <code>tenant_id</code> column. Simplest to code but one missed WHERE clause leaks data between universities. Too risky for an ERP handling sensitive student data.</div>
+      <span class="card-badge accent">Avoid for ERP</span>
+    </div>
+  </div>
+
+  <div class="note good" style="margin-top: 24px;">
+    <strong>Best Practice:</strong> Start with schema-per-tenant. Offer database-per-tenant as a "Premium Isolation" upgrade for universities that require it (and charge 2–3× more for that tier). This gives you a natural pricing tier structure.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S04 — DATABASE ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <span class="section-tag">Data Layer</span>
+      <h2 class="section-title">Database Deep Dive — Why PostgreSQL Wins</h2>
+      <p class="section-desc">Full comparison of every major database, their ERP suitability, and the definitive recommendation for your use case.</p>
+    </div>
+  </div>
+
+  <div class="db-comparison">
+    <div class="db-row header">
+      <div class="db-cell">Database</div>
+      <div class="db-cell">Strengths for ERP</div>
+      <div class="db-cell">Weaknesses for ERP</div>
+      <div class="db-cell">Cost</div>
+      <div class="db-cell">Verdict</div>
+    </div>
+    <div class="db-row" style="background:#f0fff6; border-left: 4px solid #2d7a4f;">
+      <div class="db-cell" style="flex-direction:column; align-items:flex-start;">
+        <div class="db-name">PostgreSQL</div>
+        <div class="db-sub">v16 · Open Source</div>
+      </div>
+      <div class="db-cell" style="font-size:13px;">ACID transactions, schema isolation, row-level security, JSONB for semi-structured data, advanced indexing, stored procedures, powerful triggers, excellent multi-tenancy support</div>
+      <div class="db-cell" style="font-size:13px;">Requires DBA knowledge to tune at very high scale. Horizontal scaling (sharding) is complex.</div>
+      <div class="db-cell"><strong style="color:var(--accent3)">Free</strong><br><span style="font-size:11px;">Hosting cost only</span></div>
+      <div class="db-cell"><span class="verdict best">★ Best Choice</span></div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex-direction:column; align-items:flex-start;">
+        <div class="db-name">MySQL</div>
+        <div class="db-sub">v8 · Open Source</div>
+      </div>
+      <div class="db-cell" style="font-size:13px;">Widely known, good performance for simple queries, huge hosting support, familiar to most developers</div>
+      <div class="db-cell" style="font-size:13px;">Weaker JSON support, no schema-level isolation (only DB-level), inferior window functions, slower feature development than PostgreSQL</div>
+      <div class="db-cell"><strong style="color:var(--accent3)">Free</strong></div>
+      <div class="db-cell"><span class="verdict good">Acceptable</span></div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex-direction:column; align-items:flex-start;">
+        <div class="db-name">MongoDB</div>
+        <div class="db-sub">v7 · Document DB</div>
+      </div>
+      <div class="db-cell" style="font-size:13px;">Flexible schema, great for unstructured data, easy horizontal scaling</div>
+      <div class="db-cell" style="font-size:13px;"><strong>NOT suitable for ERP.</strong> Student-course-fee-grade relationships are deeply relational. MongoDB joins (lookups) are slow and complex. ACID across multiple collections requires careful configuration.</div>
+      <div class="db-cell">Free / Atlas paid</div>
+      <div class="db-cell"><span class="verdict avoid">Avoid for ERP</span></div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex-direction:column; align-items:flex-start;">
+        <div class="db-name">Oracle DB</div>
+        <div class="db-sub">Enterprise</div>
+      </div>
+      <div class="db-cell" style="font-size:13px;">Most powerful enterprise DB, used by SAP and Oracle ERP, unmatched reliability, best Oracle tooling</div>
+      <div class="db-cell" style="font-size:13px;">Extremely expensive — per-CPU licensing can be ₹10–50L/year. Overkill for a new SaaS product. Vendor lock-in is near total.</div>
+      <div class="db-cell"><strong style="color:var(--accent)">₹₹₹₹</strong><br><span style="font-size:11px;">Very expensive</span></div>
+      <div class="db-cell"><span class="verdict enterprise">Enterprise only</span></div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex-direction:column; align-items:flex-start;">
+        <div class="db-name">MS SQL Server</div>
+        <div class="db-sub">Microsoft</div>
+      </div>
+      <div class="db-cell" style="font-size:13px;">Excellent .NET integration, strong enterprise tooling, good BI with Power BI, row-level security</div>
+      <div class="db-cell" style="font-size:13px;">Licensing costs mount quickly. Best on Azure/Windows infrastructure only. Not ideal for a Linux-first cloud stack.</div>
+      <div class="db-cell"><strong style="color:var(--accent)">₹₹₹</strong><br><span style="font-size:11px;">Paid</span></div>
+      <div class="db-cell"><span class="verdict good">.NET teams only</span></div>
+    </div>
+    <div class="db-row">
+      <div class="db-cell" style="flex-direction:column; align-items:flex-start;">
+        <div class="db-name">CockroachDB</div>
+        <div class="db-sub">PostgreSQL-compatible</div>
+      </div>
+      <div class="db-cell" style="font-size:13px;">PostgreSQL-compatible wire protocol, built-in horizontal scaling across regions, global distribution</div>
+      <div class="db-cell" style="font-size:13px;">Higher cost than vanilla PostgreSQL, more operational complexity, premature optimization for &lt;100 universities</div>
+      <div class="db-cell">Freemium</div>
+      <div class="db-cell"><span class="verdict good">Future upgrade</span></div>
+    </div>
+  </div>
+
+  <div class="divider" style="margin-top:32px;"></div>
+  <h3 style="font-family:'Syne',sans-serif; font-size:22px; font-weight:700; margin-bottom:24px;">Database Hosting: Managed Cloud vs Self-Hosted</h3>
+
+  <div class="cards cards-3">
+    <div class="card">
+      <div class="card-icon icon-blue">☁️</div>
+      <div class="card-title">Managed Cloud (Recommended)</div>
+      <div class="card-text">You pay a provider (AWS RDS, Neon, Supabase) to run PostgreSQL for you. They handle backups, patching, failover, replication. You just connect and query. <strong>This is what you should use for Phases 1–3.</strong></div>
+      <div style="margin-top:12px; font-size:12px; color:var(--muted);">
+        <strong style="color:var(--ink); display:block; margin-bottom:6px;">Options ranked by cost vs features:</strong>
+        <div style="margin-bottom:4px;"><code>AWS RDS PostgreSQL</code> — enterprise-grade, most reliable, auto-backups, Multi-AZ failover. ~$50–300/mo</div>
+        <div style="margin-bottom:4px;"><code>Supabase</code> — PostgreSQL + realtime + auth + storage. Generous free tier. Perfect for early stage.</div>
+        <div><code>Neon</code> — serverless PostgreSQL, scales to zero, branch per developer. Very modern, cheap.</div>
+      </div>
+      <span class="card-badge green">Start here</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-amber">🖥️</div>
+      <div class="card-title">Self-Hosted on Cloud VM</div>
+      <div class="card-text">You spin up an EC2 instance and install PostgreSQL yourself. Full control, lower per-unit cost at very high scale. But you manage everything: backups, updates, failover, replication. Requires a dedicated DBA or DevOps engineer.</div>
+      <div style="margin-top:12px; font-size:12px; color:var(--muted);">
+        Use this only when you have 50+ university tenants and the managed cost becomes significant (>$2,000/mo). Until then, the engineering time is not worth it.
+      </div>
+      <span class="card-badge amber">Phase 4+</span>
+    </div>
+    <div class="card">
+      <div class="card-icon icon-red">❌</div>
+      <div class="card-title">On-Premise (Client's Server)</div>
+      <div class="card-text">University wants the database on their own servers. Avoid this model for your SaaS product — you cannot push updates, monitor the system, or guarantee SLAs. Their IT team will always be the bottleneck.</div>
+      <div style="margin-top:12px; font-size:12px; color:var(--muted);">
+        Exception: some government universities legally require on-premise. In this case, charge a large one-time setup fee + annual AMC and use Docker Compose for easier deployment.
+      </div>
+      <span class="card-badge accent">Avoid if possible</span>
+    </div>
+  </div>
+
+  <div class="note info" style="margin-top: 28px;">
+    <strong>Best Practice for Multi-Tenant DB:</strong> Use <strong>AWS RDS PostgreSQL</strong> with one RDS cluster. All tenant schemas live inside it. Enable <strong>Multi-AZ deployment</strong> (automatic failover if the primary server fails). Set automated daily snapshots with 7-day retention. Enable <strong>Performance Insights</strong> to monitor slow queries per tenant. This setup handles 200+ universities before you need to scale out.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S05 — ROLES ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <span class="section-tag">Access Control</span>
+      <h2 class="section-title">Roles, Permissions & User Hierarchy</h2>
+      <p class="section-desc">Every user type in the system, what they can access, and how role-based access control (RBAC) is enforced at the database and API level.</p>
+    </div>
+  </div>
+
+  <div class="roles-grid">
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#fee2e2;">🎓</div>
+        <div>
+          <div class="role-name">Student</div>
+          <div class="role-scope">Read-mostly · Own data only</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">view_own_grades</span>
+        <span class="perm">view_timetable</span>
+        <span class="perm">pay_fees</span>
+        <span class="perm">view_fee_receipts</span>
+        <span class="perm">download_marksheet</span>
+        <span class="perm">apply_leave</span>
+        <span class="perm">view_attendance</span>
+        <span class="perm">access_library</span>
+        <span class="perm">view_results</span>
+        <span class="perm">download_admit_card</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#dbeafe;">👨‍🏫</div>
+        <div>
+          <div class="role-name">Teacher / Faculty</div>
+          <div class="role-scope">Read-write · Assigned courses only</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">mark_attendance</span>
+        <span class="perm">enter_grades</span>
+        <span class="perm">view_student_list</span>
+        <span class="perm">upload_materials</span>
+        <span class="perm">view_timetable</span>
+        <span class="perm">apply_leave</span>
+        <span class="perm">submit_results</span>
+        <span class="perm">view_own_payslip</span>
+        <span class="perm">manage_assignments</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#dcfce7;">🏢</div>
+        <div>
+          <div class="role-name">HOD (Head of Department)</div>
+          <div class="role-scope">Read-write · Department scope</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">approve_leaves</span>
+        <span class="perm">view_dept_students</span>
+        <span class="perm">view_dept_faculty</span>
+        <span class="perm">manage_timetable</span>
+        <span class="perm">view_dept_results</span>
+        <span class="perm">approve_course_plans</span>
+        <span class="perm">dept_reports</span>
+        <span class="perm">manage_courses</span>
+        <span class="perm">approve_grade_changes</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#fef3c7;">💼</div>
+        <div>
+          <div class="role-name">Exam Controller</div>
+          <div class="role-scope">Write · Exam module only</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">create_exam_schedule</span>
+        <span class="perm">generate_hall_tickets</span>
+        <span class="perm">publish_results</span>
+        <span class="perm">manage_seating</span>
+        <span class="perm">issue_revaluation</span>
+        <span class="perm">generate_transcripts</span>
+        <span class="perm">manage_question_papers</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#ede9fe;">💰</div>
+        <div>
+          <div class="role-name">Finance / Accounts Staff</div>
+          <div class="role-scope">Write · Finance module only</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">manage_fee_structure</span>
+        <span class="perm">view_all_payments</span>
+        <span class="perm">generate_receipts</span>
+        <span class="perm">process_refunds</span>
+        <span class="perm">payroll_management</span>
+        <span class="perm">financial_reports</span>
+        <span class="perm">manage_scholarships</span>
+        <span class="perm">budget_management</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#ccfbf1;">🏛️</div>
+        <div>
+          <div class="role-name">Registrar / Admin Staff</div>
+          <div class="role-scope">Read-write · Admin modules</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">manage_admissions</span>
+        <span class="perm">manage_student_records</span>
+        <span class="perm">issue_certificates</span>
+        <span class="perm">manage_hostel</span>
+        <span class="perm">manage_library</span>
+        <span class="perm">manage_transport</span>
+        <span class="perm">view_all_reports</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#f0f0f0;">⚙️</div>
+        <div>
+          <div class="role-name">University Super Admin</div>
+          <div class="role-scope">Full access · Tenant-wide</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">full_system_access</span>
+        <span class="perm">manage_all_users</span>
+        <span class="perm">configure_modules</span>
+        <span class="perm">university_settings</span>
+        <span class="perm">academic_calendar</span>
+        <span class="perm">all_reports</span>
+        <span class="perm">audit_logs</span>
+        <span class="perm">api_integrations</span>
+        <span class="perm">branding</span>
+      </div>
+    </div>
+
+    <div class="role-card">
+      <div class="role-header">
+        <div class="role-avatar" style="background:#0f0f0f; color: #c84b2f;">🌐</div>
+        <div>
+          <div class="role-name">Platform Super Admin (You)</div>
+          <div class="role-scope">God mode · All tenants</div>
+        </div>
+      </div>
+      <div class="role-perms">
+        <span class="perm">manage_all_tenants</span>
+        <span class="perm">billing_subscriptions</span>
+        <span class="perm">create_universities</span>
+        <span class="perm">global_config</span>
+        <span class="perm">system_health</span>
+        <span class="perm">cross_tenant_reports</span>
+        <span class="perm">feature_flags</span>
+        <span class="perm">view_all_audit_logs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout blue" data-icon="🔐" style="margin-top: 28px;">
+    <strong>Implementation:</strong> Use <strong>Keycloak</strong> (open source, self-hosted) as your identity provider. It handles RBAC, JWT tokens, SSO between web and mobile, and OAuth 2.0. Each tenant gets their own Keycloak realm — completely isolated logins. A student from MIT university cannot even attempt to log in to IIT's realm. This is the same approach that Odoo and many enterprise SaaS products use.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S06-07-08 — HOSTING ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06–08</div>
+    <div class="section-title-block">
+      <span class="section-tag">Infrastructure</span>
+      <h2 class="section-title">Hosting — Frontend, Backend & Database</h2>
+      <p class="section-desc">How each layer is hosted, why, the exact AWS services to use, and how they connect.</p>
+    </div>
+  </div>
+
+  <div class="hosting-flow">
+    <div class="hosting-lane">
+      <div class="hosting-lane-title red">Frontend Hosting</div>
+      <div class="hosting-item">
+        <strong>AWS CloudFront + S3</strong>
+        <span>React app is compiled to static HTML/JS/CSS files and uploaded to S3. CloudFront (CDN) serves it globally at &lt;50ms load time.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Why not a server?</strong>
+        <span>React is a static build — it does not need a running server. Static hosting is free-tier eligible and infinitely scalable.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Custom domains</strong>
+        <span>Each university gets <code>univ.yourerp.com</code> via Route 53 DNS. Wildcard SSL certificate via AWS Certificate Manager (free).</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Mobile (React Native)</strong>
+        <span>Builds deployed to Google Play Store and Apple App Store. Use Expo EAS Build for automated builds from GitHub Actions.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Cost</strong>
+        <span>Practically zero — S3 + CloudFront costs ~$1–5/month for thousands of users. CDN is billed per GB served.</span>
+      </div>
+    </div>
+    <div class="hosting-lane">
+      <div class="hosting-lane-title blue">Backend Hosting</div>
+      <div class="hosting-item">
+        <strong>AWS EKS (Kubernetes)</strong>
+        <span>Each microservice runs as a Docker container inside a Kubernetes pod. EKS manages scaling, restarts, and load balancing automatically.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Auto-scaling</strong>
+        <span>On exam result day, your result service scales from 2 pods to 20 pods automatically. After peak, it scales back down. You pay only for what you use.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>API Gateway</strong>
+        <span>Kong or AWS API Gateway sits in front of all services. Handles JWT verification, rate limiting (100 req/min per student), and tenant routing — before requests even hit your services.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Internal communication</strong>
+        <span>Services talk to each other via internal Kubernetes DNS. The student service calls the finance service at <code>http://finance-svc:3001</code> — never over the public internet.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Cost</strong>
+        <span>~$150–400/mo for a small cluster (3 nodes, t3.medium). Scales with usage. Cheaper than equivalent VMs because of efficient packing.</span>
+      </div>
+    </div>
+    <div class="hosting-lane">
+      <div class="hosting-lane-title green">Database Hosting</div>
+      <div class="hosting-item">
+        <strong>AWS RDS PostgreSQL</strong>
+        <span>Managed PostgreSQL 16. AWS handles backups (daily), patching, monitoring, and Multi-AZ failover. Zero maintenance from your side.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Multi-AZ Deployment</strong>
+        <span>Your primary DB runs in one Availability Zone. A standby replica runs in another. If the primary fails, AWS promotes the standby in under 2 minutes. Zero manual intervention.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Read replicas</strong>
+        <span>For heavy report generation (monthly fee reports, attendance summaries), add a read replica. Reports hit the replica — zero load on the primary database.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Redis (ElastiCache)</strong>
+        <span>AWS ElastiCache for Redis. Manages OTP sessions, rate limiting, real-time attendance feeds. Cluster mode for high availability.</span>
+      </div>
+      <div class="hosting-item">
+        <strong>Cost</strong>
+        <span>RDS db.t3.medium starts at ~$50/mo. Multi-AZ doubles it to ~$100. Add read replica at +$50. Total DB cost: $100–200/mo for initial scale.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" data-icon="🗺️" style="margin-top: 28px;">
+    <strong>Region:</strong> Always deploy in <strong>ap-south-1 (Mumbai)</strong> AWS region for India-based universities. This ensures data residency in India (important for compliance with India's DPDP Act 2023), and gives &lt;10ms latency for users across India. For international university clients, add a region-specific deployment (e.g., ap-southeast-1 Singapore for Southeast Asia).
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S09 — BUILD GUIDE ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title-block">
+      <span class="section-tag">Execution Plan</span>
+      <h2 class="section-title">Step-by-Step Build Guide</h2>
+      <p class="section-desc">From the very first day of writing code to having a live, paying university on your platform. Realistic timelines for a 4–6 person team.</p>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">01</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Week 1–2 · Foundation</div>
+        <div class="step-title">Repository & project structure setup</div>
+        <div class="step-text">Create a monorepo using <strong>Turborepo</strong>. Set up the folder structure: <code>/apps/web</code> (React), <code>/apps/mobile</code> (React Native), <code>/services/student-svc</code>, <code>/services/finance-svc</code>, etc. Set up ESLint, Prettier, TypeScript configs shared across all packages. Initialize Git with branch protection rules (no direct pushes to main).</div>
+        <div class="step-items">
+          <span class="step-tag">Turborepo</span><span class="step-tag">TypeScript config</span><span class="step-tag">ESLint / Prettier</span><span class="step-tag">Git branch rules</span><span class="step-tag">GitHub Actions skeleton</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">02</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Week 2–3 · Data Layer</div>
+        <div class="step-title">Database schema design (the most important step)</div>
+        <div class="step-text">Design your PostgreSQL schema carefully before writing a single line of service code. Model all entities: <code>tenants</code>, <code>users</code>, <code>students</code>, <code>courses</code>, <code>enrollments</code>, <code>fee_structures</code>, <code>payments</code>, <code>attendance</code>, <code>grades</code>. Use <strong>Prisma ORM</strong> or <strong>Drizzle ORM</strong> for type-safe queries. Run migrations using <strong>Flyway</strong> or Prisma Migrate. A badly designed schema will haunt you forever — spend extra time here.</div>
+        <div class="step-items">
+          <span class="step-tag">Prisma / Drizzle ORM</span><span class="step-tag">ER diagram (dbdiagram.io)</span><span class="step-tag">Schema migrations</span><span class="step-tag">Seed data scripts</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">03</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Week 3–5 · Auth & Tenancy</div>
+        <div class="step-title">Authentication, multi-tenancy, and role system</div>
+        <div class="step-text">Set up <strong>Keycloak</strong> for identity management. Implement tenant creation flow (when a new university signs up, create their schema, their Keycloak realm, their admin user). Implement JWT middleware that extracts <code>tenant_id</code> and <code>role</code> from every request. Write a permission guard utility that checks roles before every API handler. Test this exhaustively — security bugs here are catastrophic.</div>
+        <div class="step-items">
+          <span class="step-tag">Keycloak setup</span><span class="step-tag">JWT middleware</span><span class="step-tag">RBAC guard utility</span><span class="step-tag">Tenant provisioning script</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">04</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Month 2–3 · Core Modules</div>
+        <div class="step-title">Build the 3 highest-value modules first</div>
+        <div class="step-text">Prioritize modules universities can't live without: <strong>(1) Student management</strong> — enrollment, profile, documents. <strong>(2) Academic management</strong> — courses, timetable, attendance marking. <strong>(3) Fee management</strong> — fee structure, Razorpay integration, receipts, due reminders. These three modules alone will get you your first paying clients. Build each service with full REST API, then build the React frontend for each.</div>
+        <div class="step-items">
+          <span class="step-tag">Student service</span><span class="step-tag">Academic service</span><span class="step-tag">Finance service</span><span class="step-tag">Razorpay webhooks</span><span class="step-tag">PDF receipt generation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">05</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Month 3–4 · Infrastructure</div>
+        <div class="step-title">Dockerize and set up CI/CD pipeline</div>
+        <div class="step-text">Write a <code>Dockerfile</code> for every service. Write a <code>docker-compose.yml</code> for local development. Set up <strong>GitHub Actions</strong> workflows: on every PR → run tests; on merge to main → build Docker image → push to AWS ECR → deploy to staging Kubernetes cluster. Set up <strong>separate environments</strong>: local → staging → production. Never push untested code to production.</div>
+        <div class="step-items">
+          <span class="step-tag">Dockerfile per service</span><span class="step-tag">docker-compose (local)</span><span class="step-tag">GitHub Actions CI</span><span class="step-tag">AWS ECR registry</span><span class="step-tag">Staging environment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">06</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Month 4–5 · Secondary Modules</div>
+        <div class="step-title">Exam, HR, Library, Notifications, Reports</div>
+        <div class="step-text">Build remaining modules: exam scheduling, hall ticket generation, result publishing, HR/payroll, library management, hostel allocation, transport, notification service (email + SMS + push). Build a <strong>reporting module</strong> that generates PDFs for marksheets, fee receipts, certificates, and transcripts. Integrate <strong>Elasticsearch</strong> for system-wide search.</div>
+        <div class="step-items">
+          <span class="step-tag">Exam service</span><span class="step-tag">HR service</span><span class="step-tag">Library service</span><span class="step-tag">Notification service</span><span class="step-tag">PDF generation (Puppeteer)</span><span class="step-tag">Elasticsearch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">07</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Month 5–6 · Mobile App</div>
+        <div class="step-title">React Native app for students and teachers</div>
+        <div class="step-text">Build the mobile app targeting the two highest daily-usage roles: students (attendance, timetable, results, fee payment) and teachers (mark attendance, enter grades). Reuse your API layer entirely. Use <strong>Expo</strong> for easier builds and OTA updates (push app updates without App Store review). Integrate <strong>Firebase Cloud Messaging</strong> for push notifications. Submit to Google Play first (faster review), then App Store.</div>
+        <div class="step-items">
+          <span class="step-tag">React Native + Expo</span><span class="step-tag">Push notifications (FCM)</span><span class="step-tag">Biometric login</span><span class="step-tag">Google Play deployment</span><span class="step-tag">App Store deployment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-left"><div class="step-dot accent">08</div><div class="step-line"></div></div>
+      <div class="step-content">
+        <div class="step-phase">Month 6 · Pre-Launch</div>
+        <div class="step-title">Security audit, performance testing, pilot university</div>
+        <div class="step-text">Run a <strong>penetration test</strong> (use a freelance security researcher or a service like Cobalt). Load test using <strong>k6</strong> — simulate 5,000 concurrent users (exam result day scenario). Fix all critical and high severity findings. Onboard one friendly university as a pilot (give them 3 months free). Use their real-world usage to find bugs you never imagined. Set up Sentry for production error tracking, Grafana dashboards for system health.</div>
+        <div class="step-items">
+          <span class="step-tag">Pen testing</span><span class="step-tag">k6 load testing</span><span class="step-tag">Pilot university</span><span class="step-tag">Sentry production</span><span class="step-tag">Grafana dashboards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S10 — GO LIVE & MAINTENANCE ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title-block">
+      <span class="section-tag">Live Operations</span>
+      <h2 class="section-title">Go-Live & Ongoing Maintenance</h2>
+      <p class="section-desc">What happens after you deploy to production — onboarding new universities, keeping the system healthy, and handling incidents.</p>
+    </div>
+  </div>
+
+  <div class="cards cards-2">
+    <div class="card">
+      <div class="card-icon icon-green">🚀</div>
+      <div class="card-title">Go-live checklist (per university)</div>
+      <div class="card-text">
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:13px; margin-top:8px;">
+          <div>✅ Create Keycloak realm for new tenant</div>
+          <div>✅ Run tenant provisioning script (creates PostgreSQL schema + seed tables)</div>
+          <div>✅ Configure subdomain in Route 53 (<code>univ.yourerp.com</code>)</div>
+          <div>✅ Upload university logo, configure branding</div>
+          <div>✅ Create super admin account, hand off credentials securely</div>
+          <div>✅ Import master data: departments, courses, staff list from Excel</div>
+          <div>✅ Configure fee structure and academic calendar</div>
+          <div>✅ Run a User Acceptance Testing (UAT) session with the university IT team</div>
+          <div>✅ Activate Razorpay account under their merchant ID</div>
+          <div>✅ Verify all email/SMS notifications are working</div>
+          <div>✅ Go live — monitor Sentry and Grafana closely for first 72 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-blue">🔄</div>
+      <div class="card-title">Ongoing maintenance schedule</div>
+      <div class="card-text">
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; margin-top:8px;">
+          <div><strong>Daily (automated):</strong> DB backups, security patch checks, uptime monitoring ping every 60 seconds</div>
+          <div><strong>Weekly:</strong> Review Sentry error reports, check Grafana for slow queries, review failed payment webhooks, deploy minor fixes</div>
+          <div><strong>Monthly:</strong> Apply OS and dependency security patches, review AWS cost breakdown, check Elasticsearch index health, review storage growth and scale if needed</div>
+          <div><strong>Quarterly:</strong> Full penetration test, disaster recovery drill (restore DB from backup to test environment), review and rotate all API keys and secrets, performance baseline comparison</div>
+          <div><strong>Annual:</strong> Architecture review, technology upgrade planning, SLA report to university clients, renew SSL certificates (if not automated)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-red">🚨</div>
+      <div class="card-title">Incident response process</div>
+      <div class="card-text" style="font-size:13px;">
+        <div style="margin-top:8px;"><strong>P0 — System down:</strong> PagerDuty alert to on-call engineer → 15-minute response SLA → hotfix branch → deploy to prod → post-mortem within 24 hours</div>
+        <div style="margin-top:8px;"><strong>P1 — Payment failure / data issue:</strong> 1-hour response → fix with rollback if needed → notify affected universities</div>
+        <div style="margin-top:8px;"><strong>Status page:</strong> Set up a public status page using <strong>Statuspage.io</strong> or self-hosted <strong>Upptime</strong>. Universities check this during incidents — reduces support calls by 80%.</div>
+        <div style="margin-top:8px;"><strong>Rollback strategy:</strong> Every Kubernetes deployment keeps the previous version. A rollback is one command: <code>kubectl rollout undo deployment/student-svc</code></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon icon-amber">📋</div>
+      <div class="card-title">SLA commitments (sell these to universities)</div>
+      <div class="card-text" style="font-size:13px;">
+        <div style="margin-top:8px;"><strong>Uptime:</strong> 99.9% monthly uptime (≤44 minutes downtime/month). Achievable with Multi-AZ RDS + Kubernetes.</div>
+        <div style="margin-top:8px;"><strong>Backups:</strong> Daily automated backups, 30-day retention, restore within 4 hours guaranteed.</div>
+        <div style="margin-top:8px;"><strong>Support:</strong> Critical issues (payment down, login down) → 1-hour response. Major issues → 4 hours. Minor → next business day.</div>
+        <div style="margin-top:8px;"><strong>Data security:</strong> All data encrypted at rest (AES-256) and in transit (TLS 1.3). SOC2 roadmap (pursue after 10+ clients).</div>
+        <div style="margin-top:8px;"><strong>Planned maintenance:</strong> Always on Sundays 2–4 AM. Notify 48 hours in advance. Zero surprise downtime.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S11 — COST ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-title-block">
+      <span class="section-tag">Financials</span>
+      <h2 class="section-title">Realistic Infrastructure Cost Estimate</h2>
+      <p class="section-desc">Monthly AWS cost at different stages of growth. These are real estimates, not marketing numbers.</p>
+    </div>
+  </div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>AWS Service</th>
+        <th>Phase 1 (1–5 universities)</th>
+        <th>Phase 2 (5–30 universities)</th>
+        <th>Phase 3 (30–100 universities)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>EKS (Kubernetes)</strong></td>
+        <td>$75 (cluster) + $60 (2× t3.medium nodes)</td>
+        <td>$75 + $240 (4–6 nodes)</td>
+        <td>$75 + $600 (8–12 nodes)</td>
+      </tr>
+      <tr>
+        <td><strong>RDS PostgreSQL</strong></td>
+        <td>$50 (db.t3.medium, Single-AZ)</td>
+        <td>$100 (Multi-AZ)</td>
+        <td>$250 (db.r6g.large + read replica)</td>
+      </tr>
+      <tr>
+        <td><strong>ElastiCache Redis</strong></td>
+        <td>$25 (cache.t3.micro)</td>
+        <td>$50 (cache.t3.small)</td>
+        <td>$120 (cluster mode)</td>
+      </tr>
+      <tr>
+        <td><strong>S3 + CloudFront</strong></td>
+        <td>$5–10</td>
+        <td>$20–40</td>
+        <td>$80–150</td>
+      </tr>
+      <tr>
+        <td><strong>Elasticsearch</strong></td>
+        <td>$50 (t3.small.search)</td>
+        <td>$100</td>
+        <td>$250</td>
+      </tr>
+      <tr>
+        <td><strong>SES (Email)</strong></td>
+        <td>&lt;$5</td>
+        <td>$10–30</td>
+        <td>$30–80</td>
+      </tr>
+      <tr>
+        <td><strong>Misc (NAT, LB, data transfer)</strong></td>
+        <td>$40</td>
+        <td>$80</td>
+        <td>$200</td>
+      </tr>
+      <tr style="background:var(--ink); color:var(--paper);">
+        <td><strong>Total Monthly</strong></td>
+        <td><strong>~$300–350/mo</strong><br><span style="font-size:11px; color:rgba(247,245,240,0.5);">~₹25,000/mo</span></td>
+        <td><strong>~$650–700/mo</strong><br><span style="font-size:11px; color:rgba(247,245,240,0.5);">~₹55,000/mo</span></td>
+        <td><strong>~$1,600–1,800/mo</strong><br><span style="font-size:11px; color:rgba(247,245,240,0.5);">~₹1.35L/mo</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note good" style="margin-top: 24px;">
+    <strong>Pricing model suggestion:</strong> Charge each university <strong>₹2–5 lakh per year</strong> (depending on student count). At just 5 universities at ₹3L/year = ₹15L/year revenue against ₹3L/year infra cost. That is an 80%+ gross margin — typical for SaaS. As you grow to 30 universities, revenue scales to ₹90L/year while infra cost is only ₹6.6L/year.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ S12 — INDUSTRY ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-title-block">
+      <span class="section-tag">Market Context</span>
+      <h2 class="section-title">Industry Reference — What ERP Companies Use</h2>
+      <p class="section-desc">Validation that your choices align with the industry, and why the differences make sense for your context.</p>
+    </div>
+  </div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th>Company</th>
+        <th>Founded</th>
+        <th>Backend</th>
+        <th>Database</th>
+        <th>Frontend</th>
+        <th>Deployment</th>
+        <th>Relevance to You</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>SAP S/4HANA</strong></td>
+        <td>1972</td>
+        <td>Java / ABAP</td>
+        <td>SAP HANA (custom)</td>
+        <td>React (Fiori)</td>
+        <td>On-premise + Cloud</td>
+        <td>50-year-old company. Java was the only option in the 1970s. Don't copy this.</td>
+      </tr>
+      <tr>
+        <td><strong>Oracle Fusion</strong></td>
+        <td>1977</td>
+        <td>Java EE</td>
+        <td>Oracle DB</td>
+        <td>React / ADF</td>
+        <td>Oracle Cloud</td>
+        <td>Sells to Fortune 500. Pricing is millions per year. Irrelevant for your market.</td>
+      </tr>
+      <tr>
+        <td><strong>Workday</strong></td>
+        <td>2005</td>
+        <td>Scala + Java</td>
+        <td>Proprietary</td>
+        <td>React</td>
+        <td>SaaS only</td>
+        <td>Modern SaaS model — most relevant. Note they use React frontend too.</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Odoo</strong></td>
+        <td>2005</td>
+        <td><strong>Python</strong></td>
+        <td><strong>PostgreSQL</strong></td>
+        <td>OWL / React</td>
+        <td>SaaS + On-premise</td>
+        <td><strong>Most relevant!</strong> Open source, multi-tenant, PostgreSQL. Their model is close to yours.</td>
+      </tr>
+      <tr>
+        <td><strong>Ellucian Banner</strong></td>
+        <td>1977</td>
+        <td>Java + Groovy</td>
+        <td>Oracle / PostgreSQL</td>
+        <td>React</td>
+        <td>Cloud + On-premise</td>
+        <td>Dominant in US university ERP. Now migrating to PostgreSQL from Oracle.</td>
+      </tr>
+      <tr>
+        <td><strong>Classter</strong></td>
+        <td>2013</td>
+        <td>.NET + Node.js</td>
+        <td>SQL Server / PostgreSQL</td>
+        <td>React / Angular</td>
+        <td>SaaS</td>
+        <td>Modern education ERP SaaS. Similar scale to where you're going.</td>
+      </tr>
+      <tr>
+        <td><strong>Fedena</strong></td>
+        <td>2009</td>
+        <td>Ruby on Rails</td>
+        <td>PostgreSQL</td>
+        <td>React</td>
+        <td>SaaS + On-premise</td>
+        <td>India-based education ERP. Direct competitor. Also uses PostgreSQL.</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Your ERP (this plan)</strong></td>
+        <td>2025</td>
+        <td><strong>Node.js + TypeScript</strong></td>
+        <td><strong>PostgreSQL</strong></td>
+        <td><strong>React + RN</strong></td>
+        <td><strong>SaaS (AWS)</strong></td>
+        <td><strong>Modern stack, fastest to market, best for India, optimal for your team size.</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout green" data-icon="✓" style="margin-top:28px;">
+    <strong>Conclusion:</strong> Notice that every modern company — Odoo (2005), Classter (2013), Fedena (2009) — uses <strong>PostgreSQL</strong> as their primary database. Every single frontend is <strong>React</strong>. The older companies (SAP, Oracle) use Java and proprietary databases, but they are legacy systems that cannot easily modernize. Your stack is exactly aligned with where the industry has been moving since 2010. You are building the right thing, the right way, in 2025.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ FOOTER ════════════════════════════════════════ -->
+<div class="doc-footer">
+  <div><strong>University ERP — Technical Blueprint</strong> &nbsp;·&nbsp; Multi-Tenant SaaS Architecture</div>
+  <div>Node.js · PostgreSQL · React · AWS · Kubernetes &nbsp;·&nbsp; 2025</div>
+</div>
+
+</body>
+</html>
